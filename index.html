@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Maureen 💖</title>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      color: white;
+      height: 100vh;
+      margin: 0;
+      padding-top: 120px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.4em;
+      margin-bottom: 40px;
+    }
+
+    .from {
+      margin-top: 40px;
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    .buttons {
+      position: relative;
+      height: 200px;
+    }
+
+    button {
+      font-size: 1.3em;
+      padding: 15px 35px;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background-color: #fff;
+      color: #ff4d6d;
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+      margin-right: 20px;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>💘 Maureen 💘</h1>
+  <p>
+    You make my world softer, brighter, and happier.<br><br>
+    Will you be my Valentine? 💕
+  </p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 🙈</button>
+  </div>
+
+  <div class="from">— From Godfrey ❤️</div>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>❤️ My Valentine ❤️</h1>
+        <p>
+          You just made my heart skip a beat, Maureen 💕<br><br>
+          I can’t wait to spend Valentine’s with you.
+        </p>
+        <h2>💐💐💐</h2>
+        <p class="from">— From Godfrey ❤️</p>
+
+        <audio autoplay loop>
+          <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+      `;
+    }
+
+    function moveNo() {
+      const noBtn = document.querySelector('.no');
+      const container = document.querySelector('.buttons');
+
+      const maxX = container.offsetWidth - noBtn.offsetWidth;
+      const maxY = container.offsetHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
